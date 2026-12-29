@@ -8,3 +8,8 @@ export const escapeHTML = value => String(value??'').replace(/[&<>"']/g,c=>({'&'
 export const newId = () => crypto.randomUUID();
 export function formatDate(date){return new Date(date+'T12:00:00').toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'});}
 export const validateConfig=(url,key)=>{try{const u=new URL(url);if(u.protocol!=='https:'||u.username||u.password||u.pathname!=='/'||u.search||u.hash)return false;if(key.startsWith('sb_publishable_'))return true; if(key.startsWith('sb_secret_'))return false;const payload=JSON.parse(atob(key.split('.')[1].replace(/-/g,'+').replace(/_/g,'/')));return payload.role==='anon';}catch{return false}};
+
+export const isPlanned = r => r.data.plan_status==='planned';
+export const plusDays=(date,offset)=>{const d=new Date(date+'T12:00:00Z');d.setUTCDate(d.getUTCDate()+offset);return d.toISOString().slice(0,10)};
+export const weekDays=date=>{const d=new Date(date+'T12:00:00Z');const monday=plusDays(date,-((d.getUTCDay()+6)%7));return Array.from({length:7},(_,i)=>plusDays(monday,i))};
+export function scaleFood(food,quantity){const q=Number(quantity);if(!Number.isFinite(q)||q<=0) return null;return Object.fromEntries(['calories','protein','carbs','fat'].map(k=>[k,Math.round(num(food[k])*q*100)/100]))}

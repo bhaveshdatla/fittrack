@@ -2,6 +2,14 @@
 
 A responsive, static web app for logging meals (calories and macros), activity, body measurements, sleep, steps and digestive/pain symptoms. It runs locally without an account and connects to a Supabase project for private cross-device sync. No build tooling or paid coaching service required. This is a tracker, not a medical or calorie-prescription tool.
 
+## Update existing FitTrack (v2)
+
+If you already deployed FitTrack v1, replace or add only these five files at the root of your existing GitHub repository: `index.html`, `styles.css`, `app.js`, `model.js`, and `catalog.js`. Keep your current `config.js` and your existing Supabase project. No new SQL or migrations are needed; the planner stores the planned/completed state within the existing food and exercise JSON records. Do not reset your database. Export a backup before updating. GitHub Pages will redeploy after committing the files.
+
+The planner lets you move between weeks, select a day, and add/edit/delete meals by meal type and activities with sets, reps, load, optional duration and notes. Use Mark eaten / Mark done to include a planned entry in the actual log, or Undo log to move it back. Plan totals remain separate from actual intake, and completed items are not duplicated. The per-day and weekly calorie/protein/carbs/fat totals include only saved planner meals, not unrelated actual log entries. 
+
+The food library contains sample Indian vegetarian foods with approximate recipe estimates; it is not a branded product or verified nutrient database. Use search, select a food, change servings, and correct calories/macros using actual package labels or weighed recipes before saving. Previously saved food entries appear as reusable options. Enter a new custom food manually if needed. No calorie goal, diet prescription, or exercise prescription is generated. The exercise library contains names, not medically tailored recommendations.
+
 ## 1. Run locally
 Open a terminal inside this folder, then run:
 
@@ -25,7 +33,7 @@ Supabase JS is dynamically loaded from esm.sh when you connect. Local tracking d
 
 ## 3. GitHub Pages (no hosting build cost)
 
-1. Create a new GitHub repository. Extract the ZIP, open the fittrack folder, and upload **the files within it** (index.html, styles.css, app.js, model.js, config.js, .nojekyll, supabase/, tests/, package.json, README).
+1. Create a new GitHub repository. Extract the ZIP, open the fittrack folder, and upload **the files within it** (index.html, styles.css, app.js, model.js, catalog.js, config.js, .nojekyll, supabase/, tests/, package.json, README).
 2. Commit to main. The optional CLI workflow:
 
 ```sh
@@ -46,7 +54,8 @@ Alternatively use Vercel: import the repository as a static/Other project, no bu
 ## 4. Using the app
 
 - Overview: recent measurements, day-specific nutrition summary, weight trend, and activity.
-- Food log: enter food/portion/calories/macros using nutrition labels or reliable recipe estimates. Values are optional, totals include only supplied values. The app does not automatically recognise foods or prescribe a calorie limit.
+- Food log: select a food and servings for automatic editable calories and macros, or enter custom values. Totals include only supplied values. The app does not recognise food from photos or prescribe a calorie limit.
+- Weekly planner: choose dates, plan meals and gym sessions, review daily and weekly nutrition, mark entries complete, and edit plans at any time.
 - Activity: record duration, effort, sets/reps/distance and optional energy estimate. These estimates are not subtracted from your food intake.
 - Progress: log weight, waist, sleep, steps, bowel movements, bloating, hernia/back discomfort and notes.
 - Settings: connect your database, manage account, edit profile, export JSON/CSV and optionally transfer existing local records.
@@ -66,7 +75,7 @@ Supabase stores private health-related information. Operate your own project, se
 npm test
 ```
 
-Includes unit tests for BMI, log totals, sorting, escaping and public-key checking. A separate optional browser smoke test is in tests/browser-smoke.cjs; install Playwright as a development dependency and run `npx playwright install chromium` followed by `node tests/browser-smoke.cjs`. Browser smoke testing was not completed in the build environment because Chromium was unavailable. No npm dependencies for local mode. The database schema must be installed in a real Supabase account; verify sign-up, save, edit, delete, sync and a two-user isolation test before using it for real private records. A hosting deployment and a live Supabase project are not included.
+Includes nine unit tests for BMI, log totals, sorting, escaping, public-key checking, week dates, servings and planned status. A separate optional browser smoke test is in tests/browser-smoke.cjs; install Playwright as a development dependency and run `npx playwright install chromium` followed by `node tests/browser-smoke.cjs`. Browser smoke testing was not completed in the build environment because Chromium was unavailable. No npm dependencies for local mode. The database schema must be installed in a real Supabase account; verify sign-up, save, edit, delete, sync and a two-user isolation test before using it for real private records. A hosting deployment and a live Supabase project are not included.
 
 References:
 - https://supabase.com/docs/guides/database/postgres/row-level-security

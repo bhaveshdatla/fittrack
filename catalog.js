@@ -1,0 +1,42 @@
+// Approximate generic recipe estimates per listed serving, not verified brand labels.
+// Users can override each field with their actual recipe or packaging values.
+const food=(name,portion,calories,protein,carbs,fat)=>({name,portion,calories,protein,carbs,fat});
+export const foods=[
+food('Vegetable poha','1 bowl (~180 g)',250,6,42,7),
+food('Vegetable upma','1 bowl (~180 g)',240,6,39,7),
+food('Overnight oats with milk','1 bowl (~50 g oats + 200 ml milk)',330,14,44,11),
+food('Protein oats with milk & whey','1 bowl (~50 g oats + 200 ml milk + 1 scoop)',450,38,47,13),
+food('Muesli with milk','1 bowl (~50 g muesli + 200 ml milk)',310,12,42,10),
+food('Low-fat paneer','100 g',180,22,4,8),
+food('Paneer bhurji (low-fat)','1 bowl (~150 g)',240,24,8,12),
+food('Tofu','100 g',115,12,3,6),
+food('Tofu vegetable bowl','1 bowl (~250 g)',250,19,18,11),
+food('Soya chunks (dry weight)','50 g dry',173,26,17,1),
+food('Soya vegetable sabzi','1 bowl (~180 g)',235,22,20,7),
+food('Moong dal vegetable khichdi','1 bowl (~250 g)',300,13,48,6),
+food('Moong dal chilla','1 medium chilla',145,8,21,3),
+food('Besan chilla','1 medium chilla',160,9,21,5),
+food('Paneer-stuffed moong chilla','1 medium chilla',225,18,22,7),
+food('Plain dosa','1 medium dosa',165,4,27,5),
+food('Sambar','1 bowl (~150 g)',120,6,18,3),
+food('Whole-wheat vegetable pasta','1 bowl (~220 g)',320,12,51,8),
+food('Tofu whole-wheat pasta','1 bowl (~250 g)',370,19,49,11),
+food('Bajra roti','1 medium (40 g flour)',145,4,28,2),
+food('Whole-wheat roti','1 medium (30 g flour)',105,4,21,1),
+food('Cooked rice','1 bowl (~150 g)',195,4,42,0.5),
+food('Dal (cooked)','1 bowl (~150 g)',165,9,22,4),
+food('Rajma curry','1 bowl (~150 g)',195,10,29,4),
+food('Mixed vegetable sabzi','1 bowl (~150 g)',125,4,17,5),
+food('Cooked vegetable salad','1 bowl (~150 g)',80,3,14,2),
+food('Plain curd','100 g',60,3.5,5,3),
+food('High-protein curd','100 g (generic)',75,9,5,2),
+food('Milk (toned)','250 ml',150,8,12,7),
+food('Buttermilk','250 ml',65,4,7,2),
+food('Roasted chana','30 g',110,6,18,2),
+food('Roasted makhana','25 g',90,2.5,19,0.5),
+food('Banana','1 medium',105,1,27,0.4),
+food('Apple','1 medium',95,0.5,25,0.3),
+food('Papaya','150 g',65,1,16,0.4),
+food('Whey protein (generic)','1 scoop (~30 g)',120,24,3,2)
+];
+export const activities=['Walking','Treadmill walk','Stationary cycling','Elliptical','Swimming','Mobility / stretching','Physiotherapy exercises','Bodyweight exercise','Chest press','Seated row','Lat pulldown','Shoulder press','Biceps curl','Triceps pushdown','Leg press','Leg extension','Leg curl','Calf raise','Dumbbell exercise','Rest / recovery'];
