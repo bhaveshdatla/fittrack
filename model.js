@@ -1,4 +1,4 @@
-export const types = ['food','exercise','checkin','profile'];
+export const types = ['food','exercise','checkin','profile','ingredient','recipe'];
 export const dateToday = () => {const d=new Date(); return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,10)};
 export const num = v => Number.isFinite(Number(v)) ? Number(v) : 0;
 export const bmi = (weight,height) => weight>0&&height>0?weight/(height/100)**2:null;
